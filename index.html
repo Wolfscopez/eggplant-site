@@ -82,17 +82,61 @@
         .start-button:active {
             transform: scale(0.95);
         }
+
+        .mode-selector {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: none; /* Hidden until start button is clicked */
+            align-items: center;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .mode-label {
+            color: white;
+            font-size: 20px;
+            font-family: Arial, sans-serif;
+            margin-right: 5px;
+        }
+
+        .mode-btn {
+            background-color: #333;
+            color: white;
+            border: 2px solid #555;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .mode-btn:hover {
+            background-color: #444;
+        }
+
+        .mode-btn.selected {
+            background-color: #8a2be2;
+            border-color: #b366ff;
+        }
     </style>
 </head>
 <body>
 
     <div class="welcome-container" id="welcome-container">
-        <h1 class="welcome-text">Welcome to ferretbyte.net!</h1>
+        <h1 class="welcome-text">Welcome to ferretbyte.net</h1>
         <button class="start-button" id="start-btn">Click here for cool stuff to happen</button>
     </div>
 
     <div class="eggplant-container" id="eggplant-container">
-        <img src="./reg_res.png" alt="Eggplant" class="eggplant-img">
+        <img src="./reg_res.png" alt="Eggplant" class="eggplant-img" id="eggplant-img">
+    </div>
+
+    <div class="mode-selector" id="mode-selector">
+        <span class="mode-label">Mode:</span>
+        <button class="mode-btn selected" id="mode-eggplant">Eggplant</button>
+        <button class="mode-btn" id="mode-noodle">Noodle</button>
     </div>
 
     <audio id="eggplant-audio" src="./eggplant.mp3" loop></audio>
@@ -101,12 +145,29 @@
         const welcomeContainer = document.getElementById('welcome-container');
         const startBtn = document.getElementById('start-btn');
         const eggplantContainer = document.getElementById('eggplant-container');
+        const eggplantImg = document.getElementById('eggplant-img');
         const audio = document.getElementById('eggplant-audio');
+        const modeSelector = document.getElementById('mode-selector');
+        const modeEggplant = document.getElementById('mode-eggplant');
+        const modeNoodle = document.getElementById('mode-noodle');
         
         startBtn.addEventListener('click', () => {
             welcomeContainer.style.display = 'none';
             eggplantContainer.style.display = 'block';
+            modeSelector.style.display = 'flex';
             audio.play().catch(() => {});
+        });
+
+        modeEggplant.addEventListener('click', () => {
+            modeEggplant.classList.add('selected');
+            modeNoodle.classList.remove('selected');
+            eggplantImg.src = './reg_res.png';
+        });
+
+        modeNoodle.addEventListener('click', () => {
+            modeNoodle.classList.add('selected');
+            modeEggplant.classList.remove('selected');
+            eggplantImg.src = './ferret.png';
         });
     </script>
 
