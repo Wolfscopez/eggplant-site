@@ -17,6 +17,21 @@
             overflow: hidden;
         }
 
+        .welcome-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .welcome-text {
+            color: white;
+            font-size: 36px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+        }
+
         .eggplant-container {
             animation: pulse 4s ease-in-out infinite;
             transform-origin: center center;
@@ -71,7 +86,10 @@
 </head>
 <body>
 
-    <button class="start-button" id="start-btn">Click here for cool stuff to happen</button>
+    <div class="welcome-container" id="welcome-container">
+        <h1 class="welcome-text">Welcome to ferretbyte.net!</h1>
+        <button class="start-button" id="start-btn">Click here for cool stuff to happen</button>
+    </div>
 
     <div class="eggplant-container" id="eggplant-container">
         <img src="./reg_res.png" alt="Eggplant" class="eggplant-img">
@@ -80,12 +98,13 @@
     <audio id="eggplant-audio" src="./eggplant.mp3" loop></audio>
 
     <script>
+        const welcomeContainer = document.getElementById('welcome-container');
         const startBtn = document.getElementById('start-btn');
         const eggplantContainer = document.getElementById('eggplant-container');
         const audio = document.getElementById('eggplant-audio');
         
         startBtn.addEventListener('click', () => {
-            startBtn.style.display = 'none';
+            welcomeContainer.style.display = 'none';
             eggplantContainer.style.display = 'block';
             audio.play().catch(() => {});
         });
